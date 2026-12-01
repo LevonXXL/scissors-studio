@@ -3,6 +3,7 @@
 import hashlib
 import hmac
 import json
+import logging
 import re
 import time
 from html import unescape
@@ -24,6 +25,8 @@ from services.models import Service, ServiceStaffPrice
 
 from .bot import MAX_IMAGE_BYTES, _save_photo
 from .models import MasterMessengerAccount
+
+logger = logging.getLogger(__name__)
 
 
 def verified_telegram_user_id(init_data, *, now=None):
@@ -226,6 +229,14 @@ class TelegramMiniAppContent(TelegramMiniAppView):
 
 
 class TelegramMiniAppPhoto(TelegramMiniAppView):
+    def handle_exception(self, exc):
+        if getattr(exc, 'status_code', None) == 400:
+            # Validation messages here are fixed server text. Never log request
+            # data, Telegram initData, filenames, or uploaded file contents.
+            detail = str(getattr(exc, 'detail', ''))[:240]
+            logger.warning('Telegram Mini App photo upload rejected: %s', detail)
+        return super().handle_exception(exc)
+
     def post(self, request):
         master = self.master(request)
         kind = request.data.get('kind')
