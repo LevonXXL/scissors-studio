@@ -48,9 +48,9 @@ export default {
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useMeta } from 'quasar';
 import type { Salon } from '@/api/types';
 import { mediaImageUrl, mediaPreviewUrl } from '@/config/urls';
+import { useSeoMeta } from '@/utils/seo';
 
 const pagesStore = usePagesStore();
 const salonsStore = useSalonsStore();
@@ -80,12 +80,16 @@ function handleImageError(salon: Salon) {
   }
 }
 
-useMeta(() => ({
-  title: page.value?.title_tag || 'Салоны — Scissors Studio',
-  meta: {
-    description: { name: 'description', content: page.value?.meta_description || '' },
+useSeoMeta({
+  title: () => page.value?.title_tag || 'Салоны',
+  description: () => page.value?.meta_description || page.value?.content
+    || 'Адреса, фотографии и контакты салонов Scissors Studio в Москве.',
+  image: () => {
+    const photo = salonsStore.list[0] && coverImage(salonsStore.list[0]);
+    return photo ? mediaImageUrl(photo) : '/img/home/hero.png';
   },
-}));
+  imageAlt: 'Салоны Scissors Studio',
+});
 </script>
 
 <style scoped>

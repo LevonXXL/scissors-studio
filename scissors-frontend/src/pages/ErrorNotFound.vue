@@ -21,3 +21,13 @@
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { useSeoMeta } from '@/utils/seo';
+
+useSeoMeta({
+  title: 'Страница не найдена',
+  description: 'Запрошенная страница Scissors Studio не найдена.',
+  noindex: true,
+});
+</script>

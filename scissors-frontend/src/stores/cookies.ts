@@ -63,7 +63,9 @@ export const useCookieStore = defineStore('cookies', () => {
   function hit(path: string): void {
     currentPath.value = path.startsWith('/') ? path.split(/[?#]/, 1)[0] || '/' : '/';
     if (!consent.value?.analytics || !initialized || !window.ym) return;
-    window.ym(counterId, 'hit', `${window.location.origin}${currentPath.value}`);
+    window.ym(counterId, 'hit', `${window.location.origin}${currentPath.value}`, {
+      title: document.title,
+    });
   }
 
   function initializeCounter(): void {

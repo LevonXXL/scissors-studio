@@ -1,3 +1,5 @@
+import re
+
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django_ckeditor_5.fields import CKEditor5Field
@@ -34,7 +36,7 @@ class Page(MPTTModel):
     meta_title = models.CharField(
         'Заголовок для <title>',
         max_length=255, blank=True,
-        help_text='Если не заполнено — используется Заголовок.',
+        help_text='Если не заполнено — используется Заголовок. К выбранному заголовку автоматически добавляется «— Scissors Studio».',
     )
     meta_description = models.CharField(
         'Meta description', max_length=255, blank=True,
@@ -63,8 +65,12 @@ class Page(MPTTModel):
 
     @property
     def title_tag(self):
-        """Заголовок браузера с фолбэком на title."""
-        return self.meta_title or self.title
+        """Заголовок браузера с брендом, даже если SEO-поле не заполнено."""
+        title = (self.meta_title or self.title or '').strip()
+        if not title:
+            return 'Scissors Studio'
+        title = re.sub(r'\s*(?:-|–|—|\|)\s*Scissors Studio\s*$', '', title, flags=re.IGNORECASE).strip()
+        return f'{title} — Scissors Studio' if title else 'Scissors Studio'
 
     @property
     def effective_link_title(self):

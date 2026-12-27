@@ -115,7 +115,6 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { useMeta } from 'quasar';
 import { computed, ref } from 'vue';
 import { advantages, popularImages, stats, workImages } from '@/data/home';
 import ConsultationDialog from '@/components/ConsultationDialog.vue';
@@ -123,6 +122,7 @@ import ReviewsSection from '@/components/ReviewsSection.vue';
 import { mediaPreviewUrl, publicAssetUrl } from '@/config/urls';
 import { YCLIENTS_NETWORK_BOOKING_URL } from '@/utils/yclientsBooking';
 import FeedbackRequestForm from "@/components/FeedbackRequestForm.vue";
+import { useSeoMeta } from '@/utils/seo';
 
 const fallbackTitle = 'Стратегический подход к вашему образу';
 const fallbackIntro = 'У нас можно полностью довериться профессионалам: персональная бьюти-стратегия, современный подход и точность исполнения гарантируют естественный, уверенный и безупречный результат.';
@@ -140,15 +140,12 @@ const consultationOpen = ref(false);
 const serviceCatalog = useServiceCatalogStore();
 const homeServices = computed(() => serviceCatalog.rootCategories);
 
-useMeta(() => ({
-  title: homePage.value?.title_tag || `${fallbackTitle} — Scissors Studio`,
-  meta: {
-    description: {
-      name: 'description',
-      content: homePage.value?.meta_description || fallbackIntro,
-    },
-  },
-}));
+useSeoMeta({
+  title: () => homePage.value?.title_tag || fallbackTitle,
+  description: () => homePage.value?.meta_description || fallbackIntro,
+  image: '/img/home/hero.png',
+  imageAlt: 'Интерьер и атмосфера Scissors Studio',
+});
 </script>
 
 <style scoped>

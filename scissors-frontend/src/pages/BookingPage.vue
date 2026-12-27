@@ -8,8 +8,12 @@
 </template>
 
 <script setup lang="ts">
-import { useMeta } from 'quasar';
 import { YCLIENTS_NETWORK_BOOKING_URL } from '@/utils/yclientsBooking';
+import { useSeoMeta } from '@/utils/seo';
 
-useMeta({ title: 'Запись — Scissors Studio' });
+useSeoMeta({
+  title: 'Онлайн-запись',
+  description: 'Выберите салон Scissors Studio, услугу и удобное время для записи.',
+  noindex: true,
+});
 </script>

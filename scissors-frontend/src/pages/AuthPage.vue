@@ -151,6 +151,13 @@ import { YCLIENTS_NETWORK_BOOKING_URL } from '@/utils/yclientsBooking';
 import { changeAuthPassword, fetchMyBookings, loginWithEmail, loginWithPassword, requestAuthCode, requestEmailVerification, setAuthPassword, verifyAuthCode, verifyEmail, verifyProfilePhone, type MyBooking } from '@/api/endpoints';
 import { useAuthStore } from '@/stores/auth';
 import { browserPushPermission, disableBrowserPush, enableBrowserPush, type BrowserPushPermission } from '@/push';
+import { useSeoMeta } from '@/utils/seo';
+
+useSeoMeta({
+  title: 'Вход и профиль',
+  description: 'Вход в профиль клиента Scissors Studio и просмотр записей.',
+  noindex: true,
+});
 
 const auth = useAuthStore();
 const route = useRoute();

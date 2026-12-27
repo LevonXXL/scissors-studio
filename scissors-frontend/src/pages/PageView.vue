@@ -73,11 +73,11 @@ export default {
 
 <script setup lang="ts">
 import { useRoute } from 'vue-router';
-import { useMeta } from 'quasar';
 import { computed, onMounted, ref, watch } from 'vue';
 import ImageGallery from '@/components/ImageGallery.vue';
 import ServiceCatalogue from '@/components/ServiceCatalogue.vue';
 import { mediaImageUrl } from '@/config/urls';
+import { useSeoMeta } from '@/utils/seo';
 
 const route = useRoute();
 const pagesStore = usePagesStore();
@@ -131,15 +131,15 @@ watch(urlPath, async (value, oldValue) => {
   }
 });
 
-useMeta(() => ({
-  title: page.value?.title_tag || page.value?.title || 'Scissors Studio',
-  meta: {
-    description: {
-      name: 'description',
-      content: page.value?.meta_description || '',
-    },
+useSeoMeta({
+  title: () => page.value?.title_tag || page.value?.title || 'Страница не найдена',
+  description: () => page.value?.meta_description || page.value?.master?.bio || page.value?.content,
+  image: () => {
+    const source = page.value?.master?.photo || page.value?.pictures.find((picture) => picture.image)?.image;
+    return source ? mediaImageUrl(source) : undefined;
   },
-}));
+  imageAlt: () => page.value?.master?.name || page.value?.title || 'Scissors Studio',
+});
 </script>
 
 <style scoped>

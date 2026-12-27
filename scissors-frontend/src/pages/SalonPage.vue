@@ -68,11 +68,12 @@ export default {
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useMeta } from 'quasar';
 import YandexMap from '@/components/YandexMap.vue';
 import ReviewsSection from '@/components/ReviewsSection.vue';
 import ImageGallery from '@/components/ImageGallery.vue';
 import { salonBookingUrl } from '@/utils/yclientsBooking';
+import { mediaImageUrl } from '@/config/urls';
+import { useSeoMeta } from '@/utils/seo';
 
 const props = defineProps<{ slug: string }>();
 const salonsStore = useSalonsStore();
@@ -105,15 +106,16 @@ watch(slug, (value) => {
   void salonsStore.loadDetail(value);
 });
 
-useMeta(() => ({
-  title: salon.value?.page?.title_tag || salon.value?.name || 'Салон — Scissors Studio',
-  meta: {
-    description: {
-      name: 'description',
-      content: salon.value?.page?.meta_description || '',
-    },
+useSeoMeta({
+  title: () => salon.value?.page?.title_tag || salon.value?.name || 'Салон',
+  description: () => salon.value?.page?.meta_description || salon.value?.description
+    || `Адрес, контакты и онлайн-запись в салон ${salon.value?.name || 'Scissors Studio'}.`,
+  image: () => {
+    const photo = salon.value?.photos.find((item) => item.image)?.image || salon.value?.logo;
+    return photo ? mediaImageUrl(photo) : undefined;
   },
-}));
+  imageAlt: () => `Салон ${salon.value?.name || 'Scissors Studio'}`,
+});
 </script>
 
 <style scoped>

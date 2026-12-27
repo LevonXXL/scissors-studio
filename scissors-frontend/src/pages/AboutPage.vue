@@ -24,9 +24,9 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onServerPrefetch, ref } from 'vue';
-import { useMeta } from 'quasar';
 import { usePagesStore } from '@/stores/pages-store';
 import { publicAssetUrl } from '@/config/urls';
+import { useSeoMeta } from '@/utils/seo';
 
 const pagesStore = usePagesStore();
 const aboutPage = computed(() => pagesStore.byPath.about ?? null);
@@ -40,15 +40,12 @@ onMounted(() => {
   });
 });
 
-useMeta(() => ({
-  title: aboutPage.value?.title_tag || 'О нас — Scissors Studio',
-  meta: {
-    description: {
-      name: 'description',
-      content: aboutPage.value?.meta_description || '',
-    },
-  },
-}));
+useSeoMeta({
+  title: () => aboutPage.value?.title_tag || 'О нас',
+  description: () => aboutPage.value?.meta_description || aboutPage.value?.content,
+  image: '/img/about/mikhail-stets.png',
+  imageAlt: 'Михаил Стець, основатель Scissors Studio',
+});
 </script>
 
 <style scoped>

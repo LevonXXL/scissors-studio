@@ -223,7 +223,7 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, computed, watch } from 'vue';
+import { onMounted, onUnmounted, ref, computed, watch, nextTick } from 'vue';
 import { useRouter } from 'vue-router';
 import { salons } from '@/data/salons';
 import ConsultationDialog from '@/components/ConsultationDialog.vue';
@@ -274,8 +274,11 @@ onMounted(() => {
   cookieStore.hit(router.currentRoute.value.path);
   cookieStore.loadFromStorage();
   removeRouteHook = router.afterEach((to, _from, failure) => {
-    cookieStore.hit(to.path);
-    if (!failure) sendPageView(to.path);
+    if (failure) return;
+    void nextTick(() => {
+      cookieStore.hit(to.path);
+      sendPageView(to.path);
+    });
   });
 });
 onUnmounted(() => removeRouteHook?.());

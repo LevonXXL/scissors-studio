@@ -36,7 +36,7 @@
 // противоречат модели независимых мастеров-партнёров. НЕ редактируем текст
 // в рамках верстки — это отдельная задача содержательного аудита, не рисковать
 // тихо поменять смысл при переносе на новый стек.
-import { useMeta } from 'quasar';
+import { useSeoMeta } from '@/utils/seo';
 
 const benefits = [
   {
@@ -65,7 +65,9 @@ const benefits = [
   },
 ];
 
-useMeta({
-  title: 'Вакансии — Scissors Studio',
+useSeoMeta({
+  title: 'Вакансии',
+  description: 'Присоединяйтесь к команде Scissors Studio: возможности развития для мастеров и специалистов индустрии красоты.',
+  image: '/img/team/stets-mikhail.png',
 });
 </script>

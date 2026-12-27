@@ -301,7 +301,6 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { useMeta } from "quasar";
 import { staticAssetUrl } from "@/utils/assetUrl";
 import {
   addMiniAppService,
@@ -314,8 +313,13 @@ import {
   uploadMiniAppPhoto,
   type MiniAppProfile,
 } from "@/api/telegramMiniApp";
+import { useSeoMeta } from "@/utils/seo";
 
-useMeta({ meta: { robots: { name: "robots", content: "noindex,nofollow" } } });
+useSeoMeta({
+  title: 'Личный кабинет мастера',
+  description: 'Управление профилем мастера Scissors Studio.',
+  noindex: true,
+});
 
 interface TelegramWebApp {
   initData: string;

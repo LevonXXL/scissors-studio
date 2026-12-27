@@ -63,7 +63,7 @@ export default {
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { useMeta } from 'quasar';
+import { useSeoMeta } from '@/utils/seo';
 
 const route = useRoute();
 const router = useRouter();
@@ -98,12 +98,11 @@ function goToPage(value: number) {
   void router.push({ path: '/search', query: { query: query.value, page: String(value) } });
 }
 
-useMeta(() => ({
-  title: query.value ? `Поиск: ${query.value} — Scissors Studio` : 'Поиск — Scissors Studio',
-  meta: {
-    description: { name: 'description', content: 'Поиск услуг, специалистов и салонов Scissors Studio.' },
-  },
-}));
+useSeoMeta({
+  title: 'Поиск',
+  description: 'Поиск услуг, специалистов и салонов Scissors Studio.',
+  noindex: true,
+});
 </script>
 
 <style scoped>

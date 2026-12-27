@@ -140,12 +140,12 @@
 
 <script setup lang="ts">
 import { ref, computed, onServerPrefetch } from 'vue';
-import { useMeta } from 'quasar';
 import { useTeamStore } from '@/stores/team';
 import { usePagesStore } from '@/stores/pages-store';
 import { mediaImageUrl, mediaPreviewUrl } from '@/config/urls';
 import type { Master } from '@/api/types';
 import { salonBookingUrl } from '@/utils/yclientsBooking';
+import { useSeoMeta } from '@/utils/seo';
 
 const teamStore = useTeamStore();
 const pagesStore = usePagesStore();
@@ -188,15 +188,16 @@ function bookingLinks(master: Master) {
     }));
 }
 
-useMeta(() => ({
-  title: teamPage.value?.title_tag || 'Команда и портфолио — Scissors Studio',
-  meta: {
-    description: {
-      name: 'description',
-      content: teamPage.value?.meta_description || 'Познакомьтесь с командой мастеров Scissors Studio. Опытные специалисты, тренеры и арт-директора с международным опытом.',
-    }
-  }
-}));
+useSeoMeta({
+  title: () => teamPage.value?.title_tag || 'Команда и портфолио',
+  description: () => teamPage.value?.meta_description || teamPage.value?.content
+    || 'Познакомьтесь с командой мастеров Scissors Studio. Опытные специалисты, тренеры и арт-директора с международным опытом.',
+  image: () => {
+    const photo = teamStore.masters.find((master) => master.photo)?.photo;
+    return photo ? mediaImageUrl(photo) : '/img/team/stets-mikhail.png';
+  },
+  imageAlt: 'Мастера Scissors Studio',
+});
 </script>
 
 <style scoped>
