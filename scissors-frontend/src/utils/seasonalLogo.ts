@@ -1,9 +1,9 @@
 import { publicAssetUrl } from '@/config/urls';
 
 const HOLIDAY_LOGO_FROM = '2026-12-30';
-const HOLIDAY_LOGO_UNTIL_EXCLUSIVE = '2027-01-09';
+const HOLIDAY_LOGO_UNTIL_EXCLUSIVE = '2027-01-08';
 
-/** Return the New Year logo through January 8 in the Moscow time zone. */
+/** Automatically use the permanent logo again from January 8, Moscow time. */
 export function seasonalLogoUrl(regularPath: string, holidayPath: string): string {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Europe/Moscow',

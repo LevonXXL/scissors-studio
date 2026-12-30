@@ -14,7 +14,7 @@
               :srcset="publicAssetUrl('/logo/s-256x256.png')"
             />
             <img
-              :src="seasonalLogoUrl('/logo/scissors-160x47.png', '/logo/holiday-scissors.png')"
+              :src="seasonalLogoUrl('/logo/scissors-160x47.png', '/logo/holiday-scissors.jpg')"
               alt="Scissors by Stets"
               class="header-logo"
             />
@@ -80,7 +80,7 @@
             style="display: block; text-decoration: none; line-height: 1"
           >
             <img
-              :src="seasonalLogoUrl('/logo/512-rounded.png', '/logo/holiday-scissors.png')"
+              :src="seasonalLogoUrl('/logo/512-rounded.png', '/logo/holiday-scissors.jpg')"
               alt="Scissors by Stets"
               style="display: block; width: 100%; max-width: 100%; height: auto; border-radius: 6px;"
             />
