@@ -11,7 +11,7 @@
           <picture>
             <source
               media="(max-width: 480px)"
-              :srcset="seasonalLogoUrl('/logo/s-256x256.png', '/logo/holiday-scissors-icon.png')"
+              :srcset="publicAssetUrl('/logo/s-256x256.png')"
             />
             <img
               :src="seasonalLogoUrl('/logo/scissors-160x47.png', '/logo/holiday-scissors.png')"
@@ -143,7 +143,6 @@
     </q-drawer>
 
     <q-page-container class="site-content">
-      <InstallAppBanner />
       <Breadcrumbs v-if="breadcrumbItems.length" :items="breadcrumbItems" class="site-page q-px-md q-pt-md" />
       <router-view />
       <footer class="site-footer q-pt-md">
@@ -228,7 +227,6 @@ import { useRouter } from 'vue-router';
 import { salons } from '@/data/salons';
 import ConsultationDialog from '@/components/ConsultationDialog.vue';
 import CookieSettingsDialog from '@/components/CookieSettingsDialog.vue';
-import InstallAppBanner from '@/components/InstallAppBanner.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { messengerLinks } from '@/data/contacts';
 import { useAuthStore } from '@/stores/auth';
