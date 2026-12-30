@@ -4,7 +4,7 @@
       <q-toolbar class="q-px-md">
         <img
           class="mini-app-brand-logo"
-          :src="staticAssetUrl('/icons/favicon-96x96.png')"
+          :src="seasonalLogoUrl('/icons/favicon-96x96.png', '/logo/holiday-scissors-icon.png')"
           alt=""
           width="40"
           height="40"
@@ -301,7 +301,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { staticAssetUrl } from "@/utils/assetUrl";
+import { seasonalLogoUrl } from "@/utils/seasonalLogo";
 import {
   addMiniAppService,
   fetchMiniAppProfile,

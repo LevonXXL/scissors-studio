@@ -1,6 +1,6 @@
 <template>
   <aside v-if="visible" class="install-banner site-page" aria-label="Установка приложения">
-    <div class="install-banner__mark"><img :src="publicAssetUrl('/logo/scissors-512x512.png')" alt="" /></div>
+    <div class="install-banner__mark"><img :src="seasonalLogoUrl('/logo/scissors-512x512.png', '/logo/holiday-scissors-icon.png')" alt="" /></div>
     <div class="install-banner__copy">
       <div class="text-overline">SCISSORS STUDIO В ВАШЕМ ТЕЛЕФОНЕ</div>
       <div class="text-h6 text-weight-bold">Установите приложение</div>
@@ -25,7 +25,7 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
-import { publicAssetUrl } from '@/config/urls';
+import { seasonalLogoUrl } from '@/utils/seasonalLogo';
 
 interface InstallPromptEvent extends Event {
   prompt(): Promise<void>;

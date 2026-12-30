@@ -11,10 +11,10 @@
           <picture>
             <source
               media="(max-width: 480px)"
-              :srcset="publicAssetUrl('/logo/s-256x256.png')"
+              :srcset="seasonalLogoUrl('/logo/s-256x256.png', '/logo/holiday-scissors-icon.png')"
             />
             <img
-              :src="publicAssetUrl('/logo/scissors-160x47.png')"
+              :src="seasonalLogoUrl('/logo/scissors-160x47.png', '/logo/holiday-scissors.png')"
               alt="Scissors by Stets"
               class="header-logo"
             />
@@ -80,7 +80,7 @@
             style="display: block; text-decoration: none; line-height: 1"
           >
             <img
-              :src="publicAssetUrl('/logo/512-rounded.png')"
+              :src="seasonalLogoUrl('/logo/512-rounded.png', '/logo/holiday-scissors.png')"
               alt="Scissors by Stets"
               style="display: block; width: 100%; max-width: 100%; height: auto; border-radius: 6px;"
             />
@@ -237,6 +237,7 @@ import { useSalonStore } from '@/stores/salon';
 import { useSalonsStore } from '@/stores/salons';
 import type { PageBreadcrumb } from '@/api/types';
 import { publicAssetUrl } from '@/config/urls';
+import { seasonalLogoUrl } from '@/utils/seasonalLogo';
 import { YCLIENTS_NETWORK_BOOKING_URL } from '@/utils/yclientsBooking';
 
 const auth = useAuthStore();
